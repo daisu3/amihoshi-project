@@ -21,6 +21,7 @@
 ## 動かせる機械
 
 - Linux（x86_64）と systemd
+- glibc 2.34 以上（例: Ubuntu 22.04 以降・Debian 12 以降・RHEL 9 系）
 - 常に繋がっているインターネット回線
 
 ## 入れ方
@@ -39,7 +40,7 @@ sudo sh install.sh
 
 ### はじめの 1 回は手で動かす
 
-はじめての起動では、鍵を守る合言葉（20 文字以上）を訊かれます。systemd には答える相手がいないので、先に手で 1 回動かして鍵を作ってください。
+はじめての起動では、合言葉（20 文字以上）を訊かれます。**鍵は合言葉から作られます** ——合言葉を知っている人は誰でも同じ鍵を作れるので、推し量れない長い合言葉にして、人に知られないように控えてください。systemd には答える相手がいないので、先に手で 1 回動かして鍵を作ってください。
 
 ```sh
 sudo -u amihoshi sh -c 'cd /opt/amihoshi && exec /usr/local/bin/amihoshi'
@@ -52,7 +53,7 @@ sudo systemctl enable --now amihoshi
 systemctl status amihoshi
 ```
 
-2 回目からは合言葉を訊きません。`/opt/amihoshi/user_data.json` は鍵そのものです。人に渡さず、写しを安全な所に取っておいてください。
+2 回目からは合言葉を訊きません。`/opt/amihoshi/user_data.json` は鍵そのものです（systemd が合言葉なしで読めるよう、包まずに置きます）。人に渡さず、写しを安全な所に取っておいてください。
 
 ## 輸出管理について（暗号の機能）
 
@@ -100,6 +101,7 @@ The executable is not hosted on GitHub; it is distributed from `https://www.amih
 ## Requirements
 
 - Linux (x86_64) with systemd
+- glibc 2.34 or later (for example Ubuntu 22.04+, Debian 12+, RHEL 9 family)
 - An always-on Internet connection
 
 ## Install
@@ -112,14 +114,14 @@ sudo sh install.sh
 
 The script downloads the executable and `SHA256SUMS`, refuses to install anything if the SHA-256 does not match, installs it as `/usr/local/bin/amihoshi`, creates the `amihoshi` user and the data folder `/opt/amihoshi`, and installs `amihoshi.service` **without enabling it**.
 
-On first start the node asks for a passphrase (20 characters or more) to protect its key. Run it once by hand in `/opt/amihoshi` (the key is created in the current folder), stop it with Ctrl-C, then enable the service:
+On first start the node asks for a passphrase (20 characters or more). **The key is derived from the passphrase**: anyone who knows it can rebuild the same key, so choose a long passphrase that cannot be guessed and keep it private. Run it once by hand in `/opt/amihoshi` (the key is created in the current folder), stop it with Ctrl-C, then enable the service:
 
 ```sh
 sudo -u amihoshi sh -c 'cd /opt/amihoshi && exec /usr/local/bin/amihoshi'
 sudo systemctl enable --now amihoshi
 ```
 
-`/opt/amihoshi/user_data.json` is your key. Do not share it, and keep a backup in a safe place.
+`/opt/amihoshi/user_data.json` is your key (stored unwrapped so that systemd can read it without the passphrase). Do not share it, and keep a backup in a safe place.
 
 ## Export control (cryptography)
 
