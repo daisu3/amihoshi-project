@@ -1,0 +1,35 @@
+/* 読む頁（削除の申し出・規約など）の形。色と字は style.css のものをそのまま使います。 */
+.doc h2{font-size:1.0625rem;margin:28px 0 6px}
+.doc h3{font-size:.9375rem;margin:16px 0 2px}
+.doc p,.doc ul,.doc ol{margin:6px 0}
+.doc ul,.doc ol{padding-left:1.4em}
+.doc li{margin:2px 0}
+.doc .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.doc dl{margin:0}
+.doc dt{font-weight:600;margin-top:8px}
+.doc dt:first-child{margin-top:0}
+.doc dd{margin:0}
+.doc .when{font-size:.8125rem;color:var(--dim)}
+.doc .addr{user-select:all}
+/* style.css の form は検索の欄（横並び）向けなので、ここでは縦に積み直します。 */
+.rform{display:block;margin:0;max-width:none}
+.rform label{display:block;font-weight:600;margin-top:14px}
+.rform .hint{display:block;font-weight:normal;font-size:.8125rem;color:var(--dim)}
+.rform input[type=text],.rform select,.rform textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin-top:4px}
+.rform textarea{min-height:9rem;resize:vertical}
+.rform label.check{display:flex;gap:8px;align-items:flex-start;font-weight:normal}
+.rform .check input{flex:none;margin-top:.45em;accent-color:var(--acc)}
+.rform button{margin-top:16px;padding:6px 18px;font-weight:600;color:var(--acc);border-color:var(--acc)}
+.rform button:disabled{color:var(--dim);border-color:var(--line);cursor:default}
+.msg{margin-top:12px;font-size:.875rem;min-height:1.7em}
+.msg.bad{color:var(--bad)}
+.msg.ok{color:var(--ok)}
+.receipt{font:1rem/1.5 ui-monospace,Menlo,Consolas,monospace;user-select:all}
+/* 規約の条。条の番号は見出しの頭に、少し離して置きます。 */
+.terms article{margin:18px 0}
+.terms .n{margin-right:.6em;color:var(--dim)}
+/* 表は狭い画面では横へ送ります（頁ぜんたいは横へ流れないように）。 */
+.doc .tw{overflow-x:auto;margin:10px 0}
+.doc table{border-collapse:collapse;font-size:.875rem;min-width:36rem}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.doc th{background:var(--card);font-weight:600}

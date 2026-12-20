@@ -1,0 +1,21 @@
+[Unit]
+Description=AMIHOSHI node
+Documentation=https://github.com/daisu3/amihoshi-project
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=amihoshi
+Group=amihoshi
+# 鍵（user_data.json）と台帳は、ここに在ります。はじめの 1 回を手で動かしたのと同じ場所にすること。
+WorkingDirectory=/opt/amihoshi
+ExecStart=/usr/local/bin/amihoshi
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
