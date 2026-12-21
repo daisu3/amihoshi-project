@@ -4,6 +4,10 @@
 
 > **公開β版です。** 問題がなければ、いまの台帳をそのまま本番として続けます。くわしくは[利用規約](https://www.amihoshi.com/sns/terms.html)の第 10 条をご覧ください。
 
+> **amhs について。** 運営者は、円などのお金や他の暗号資産と引き換えに amhs を売ること・買うこと・交換すること、その仲立ちをすることをしません。利用者の amhs を預かることもしません。amhs を動かせるのは、鍵を持つ本人だけです（[利用規約](https://www.amihoshi.com/sns/terms.html)の第 6 条）。
+
+> **配布の開始。** 台帳は 2026-12-25 09:00（日本時間・00:00 UTC）に高さ 0 から始まります。実行ファイルの配布はその後に始めます。それまでは `install.sh` は実行ファイルを見つけられず、何も置かずに止まります。
+
 [English](#english)
 
 ## このリポジトリに在る物
@@ -85,6 +89,10 @@ AMIHOSHI の実行ファイルは、通信と保管に暗号の機能を使っ�
 This repository distributes what you need to run an **AMIHOSHI node** on your own Linux machine. AMIHOSHI is a distributed social network.
 
 > **Public beta.** If no serious problem is found, the current ledger continues as production. See Article 10 of the [Terms of Service](https://www.amihoshi.com/sns/terms.en.html).
+
+> **About amhs.** The Operator does not sell, buy or exchange amhs for money such as yen or for other crypto-assets, and does not act as an intermediary for such deals. The Operator does not hold users' amhs in custody either. Only the person who holds the key can move amhs (Article 6 of the [Terms of Service](https://www.amihoshi.com/sns/terms.en.html)).
+
+> **When distribution starts.** The ledger starts from height 0 at 2026-12-25 00:00 UTC (09:00 JST). The executable will be published after that. Until then `install.sh` cannot find the executable and stops without installing anything.
 
 ## What is here
 
