@@ -2,11 +2,23 @@
 
 分散型の SNS「AMIHOSHI」の**節（ノード）**を、ご自分の Linux の機械で動かすための配布物です。
 
-> **公開β版です。** 問題がなければ、いまの台帳をそのまま本番として続けます。くわしくは[利用規約](https://www.amihoshi.com/sns/terms.html)の第 10 条をご覧ください。
+## お知らせ（2026-12-22）: AMIHOSHI を 2026 年 12 月 25 日に始めます
 
-> **amhs について。** 運営者は、円などのお金や他の暗号資産と引き換えに amhs を売ること・買うこと・交換すること、その仲立ちをすることをしません。利用者の amhs を預かることもしません。amhs を動かせるのは、鍵を持つ本人だけです（[利用規約](https://www.amihoshi.com/sns/terms.html)の第 6 条）。
+AMIHOSHI（アミホシ）は、投稿・保存先・広告費の流れを、特定の会社のサーバではなく参加者の装置と分散台帳で支える SNS です。
 
-> **配布の開始。** 台帳は 2026-12-25 09:00（日本時間・00:00 UTC）に高さ 0 から始まります。実行ファイルの配布はその後に始めます。それまでは `install.sh` は実行ファイルを見つけられず、何も置かずに止まります。
+**2026 年 12 月 25 日 09:00（日本時間・00:00 UTC）に、台帳を高さ 0 から始めます。** 公開β版です。
+
+- **全員が同じ条件で始めます。** 前もって掘っておいた分（先掘り）はありません。運営者の節も、ほかの方と同じ規則で掘ります。
+- **発行の決まり。** 1 本のブロックの報酬は、はじめ 10 amhs です。100 万本ごとに半分になり、下限は 0.01 amhs です。ブロックは約 1 秒に 1 本なので、はじめの段（100 万本）は約 11.6 日で終わります。はじめの数週間は発行が多く、その間は運営者の節が掘る割合が大きくなる見込みです。
+- **これまでの試しの網は引き継ぎません。** amhs の残高、名前、置き場の枠、供託、口座の鍵は、新しい台帳へ移りません。アドレスは `amh1…` で始まる新しい形になります。
+- **配布は稼働の後に始めます。** Linux の節の実行ファイルは、12-25 の稼働の後に https://www.amihoshi.com/ から配ります。導入の手順は下の「入れ方」にあります。それまで `install.sh` は実行ファイルを見つけられず、何も置かずに止まります。
+- **Android アプリは新しいアプリとして配ります。** 前の試しのアプリとは別のアプリとして入ります。前のアプリの鍵や設定は使えないので、前のアプリは消してかまいません。
+- **amhs について。** amhs は円などのお金ではありません。運営者は、円などのお金や他の暗号資産と引き換えに amhs を売ること・買うこと・交換すること、その仲立ちをすることをしません。利用者の amhs を預かることもしません。価値も保証しません。
+- **公開β版について。** 問題がなければ、この台帳をそのまま本番として続けます。重大な不具合や法令上の必要があるときは、台帳を作り直すことがあります。そのときは、amhs の残高や台帳の上の登録を引き継げないことがあります。作り直すときは、できるかぎり前もって公開の頁とアプリで知らせます。
+
+くわしくは利用規約（第 6 条・第 10 条）を読んでください: https://www.amihoshi.com/sns/terms.html
+
+不具合や問い合わせは、利用規約の第 15 条の連絡先へお願いします。
 
 [English](#english)
 
@@ -88,11 +100,23 @@ AMIHOSHI の実行ファイルは、通信と保管に暗号の機能を使っ�
 
 This repository distributes what you need to run an **AMIHOSHI node** on your own Linux machine. AMIHOSHI is a distributed social network.
 
-> **Public beta.** If no serious problem is found, the current ledger continues as production. See Article 10 of the [Terms of Service](https://www.amihoshi.com/sns/terms.en.html).
+## Announcement (2026-12-22): AMIHOSHI starts on December 25, 2026
 
-> **About amhs.** The Operator does not sell, buy or exchange amhs for money such as yen or for other crypto-assets, and does not act as an intermediary for such deals. The Operator does not hold users' amhs in custody either. Only the person who holds the key can move amhs (Article 6 of the [Terms of Service](https://www.amihoshi.com/sns/terms.en.html)).
+AMIHOSHI is a social network in which posts, storage and advertising money flow through participants' devices and a distributed ledger, not through one company's servers.
 
-> **When distribution starts.** The ledger starts from height 0 at 2026-12-25 00:00 UTC (09:00 JST). The executable will be published after that. Until then `install.sh` cannot find the executable and stops without installing anything.
+**The ledger starts from height 0 at 00:00 UTC on December 25, 2026 (09:00 JST).** It starts as a public beta.
+
+- **Everyone starts on the same terms.** There is no pre-mined amount. The Operator's nodes mine under the same rules as everyone else.
+- **Issuance.** The block reward starts at 10 amhs. It halves every 1,000,000 blocks, with a floor of 0.01 amhs. Blocks come about once a second, so the first stage (1,000,000 blocks) ends in about 11.6 days. Issuance is high in the first weeks, and during that time the Operator's nodes are expected to mine a large share.
+- **Nothing carries over from the earlier test network.** amhs balances, names, storage slots, stakes and account keys do not move to the new ledger. Addresses take a new form starting with `amh1…`.
+- **Distribution starts after launch.** The Linux node executable will be published at https://www.amihoshi.com/ after the launch on December 25. Installation steps are below ("Install"). Until then `install.sh` cannot find the executable and stops without installing anything.
+- **The Android app is distributed as a new app.** It installs separately from the earlier test app. Keys and settings from the earlier app cannot be used, so you may uninstall it.
+- **About amhs.** amhs is not money such as yen. The Operator does not sell, buy or exchange amhs for money such as yen or for other crypto-assets, and does not act as an intermediary for such deals. The Operator does not hold users' amhs in custody, and does not guarantee its value.
+- **About the public beta.** If no serious problem is found, this ledger continues as production. If a serious defect or a legal requirement makes it necessary, the ledger may be rebuilt. In that case, amhs balances and registrations on the ledger may not carry over. When the ledger is rebuilt, notice is given on the public page and in the app in advance as far as possible.
+
+See the Terms of Service (Articles 6 and 10): https://www.amihoshi.com/sns/terms.en.html
+
+For bug reports and questions, please use the contact in Article 15 of the Terms of Service.
 
 ## What is here
 
