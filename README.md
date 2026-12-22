@@ -4,7 +4,7 @@
 
 ## お知らせ（2026-12-22）: AMIHOSHI を 2026 年 12 月 25 日に始めます
 
-AMIHOSHI（アミホシ）は、投稿・保存先・広告費の流れを、特定の会社のサーバではなく参加者の装置と分散台帳で支える SNS です。
+AMIHOSHI（アミホシ）は、投稿・保存先・広告費の流れを、特定のサーバではなく参加者の装置と分散台帳で支える SNS です。
 
 **2026 年 12 月 25 日 09:00（日本時間・00:00 UTC）に、台帳を高さ 0 から始めます。** 公開β版です。
 
@@ -103,7 +103,7 @@ This repository distributes what you need to run an **AMIHOSHI node** on your ow
 
 ## Announcement (2026-12-22): AMIHOSHI starts on December 25, 2026
 
-AMIHOSHI is a social network in which posts, storage and advertising money flow through participants' devices and a distributed ledger, not through one company's servers.
+AMIHOSHI is a social network in which posts, storage and advertising money flow through participants' devices and a distributed ledger, not through any particular server.
 
 **The ledger starts from height 0 at 00:00 UTC on December 25, 2026 (09:00 JST).** It starts as a public beta.
 
