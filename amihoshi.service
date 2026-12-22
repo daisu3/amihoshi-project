@@ -9,6 +9,13 @@ User=amihoshi
 Group=amihoshi
 # 鍵（user_data.json）と台帳は、ここに在ります。はじめの 1 回を手で動かしたのと同じ場所にすること。
 WorkingDirectory=/opt/amihoshi
+# 節は、はじめから採掘（ブロックを掘る計算）をします。掘る計算は CPU を使います
+# （1 本のスレッドで回るので、この計算のぶんは多くて 1 コア）。止めるには、
+# /etc/systemd/system/amihoshi.service.d/mining.conf に次の 2 行を置いて、
+# systemctl daemon-reload と systemctl try-restart amihoshi をします
+# （README の「採掘は、はじめから動きます」）:
+#   [Service]
+#   Environment=AMIHOSHI_MINING=0
 ExecStart=/usr/local/bin/amihoshi
 Restart=on-failure
 RestartSec=10

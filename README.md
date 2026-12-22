@@ -28,7 +28,7 @@ AMIHOSHI（アミホシ）は、投稿・保存先・広告費の流れを、特
 | ファイル | 中身 |
 |---|---|
 | `install.sh` | 導入の台本。www.amihoshi.com から実行ファイルを落とし、SHA-256 を確かめて置きます |
-| `amihoshi.service` | systemd で常駐させるための設定 |
+| `amihoshi.service` | systemd で常駐させるための設定（節は、はじめから採掘をします。下の「採掘は、はじめから動きます」を読んでください） |
 | `EULA.md` | 実行ファイルの利用の許諾 |
 | `third-party/` | 実行ファイルが使っている部品（OSS）の一覧と、その許諾の文 |
 
@@ -54,6 +54,49 @@ sudo sh install.sh
 1. 実行ファイルと指紋の一覧（`SHA256SUMS`）を www.amihoshi.com から落とし、SHA-256 が合うことを確かめます。合わなければ何も置かずに止まります。
 2. 実行ファイルを `/usr/local/bin/amihoshi` に置き、節を動かすための利用者 `amihoshi` と、鍵と台帳を置くフォルダ `/opt/amihoshi` を作ります。
 3. `amihoshi.service` を置きます。**この時点では登録（起動）しません。**
+
+### 採掘は、はじめから動きます
+
+節は、動かすと**採掘（ブロックを掘る計算）を始めます**。設定を何も足さなくても始めます。節を動かす前に、次のことを知っておいてください。
+
+- 掘る計算（当たりを探す繰り返し）は 1 本のスレッドで回ります。この計算が使う CPU は、多くて 1 コアぶんです。ブロックの組み立て・検証・通信など、節のほかの仕事のぶんは別にかかります。実際にどのくらい使うかは、まだ測っていません。稼働の後に測って、ここに書き足します。電気代と機械の消耗は、節を動かす方のご負担になります。
+- 掘り当てたブロックの報酬（amhs）のうち、掘った節の取り分（少なくとも 4 分の 3 と、そのブロックの手数料）は、その節の口座に入ります。残りは、そのブロックに票が載った検証者へ配る分です（票の載らないブロックでは、その分はだれも受け取りません）。
+- 掘りやすさは、供託（自分の amhs を、期限を決めて台帳の上に留めておくこと）の量で大きく変わる決まりです。新しく作った鍵の口座には、amhs も供託もありません。供託のある節が掘っている間は、供託の無い節は**ほとんど掘り当てられません**（その間も CPU は使い続けます）。運営者の節にも、同じ決まりが当てはまります。
+- amhs は円などのお金ではありません。運営者は価値を保証しません（[利用規約](https://www.amihoshi.com/sns/terms.html)の第 6 条）。公開β版のあいだは台帳を作り直すことがあり、そのときは掘った amhs を引き継げないことがあります（第 10 条）。
+- 採掘を止めても、節は台帳の検証・中継・配布を続けます。
+
+**採掘の止め方**（いつでもできます。`install.sh` を走らせた後、登録する前に置いておけば、systemd から動かす節は 1 度も掘りません）:
+
+```sh
+sudo mkdir -p /etc/systemd/system/amihoshi.service.d
+printf '[Service]\nEnvironment=AMIHOSHI_MINING=0\n' | sudo tee /etc/systemd/system/amihoshi.service.d/mining.conf
+sudo systemctl daemon-reload
+sudo systemctl try-restart amihoshi
+```
+
+最後の命令は、節が systemd から動いているときだけ、節を起こし直します（動いていなければ何もしません）。止める合図は `AMIHOSHI_MINING=0` だけです（`off` や `false` と書いても止まりません。空白や引用符も足さず、上の形のまま置いてください）。
+
+**確かめ方**:
+
+```sh
+systemctl show -p Environment --value amihoshi
+```
+
+`AMIHOSHI_MINING=0` と出れば、設定は読み込まれています。出ないときは、ファイルの置き場所と名前（`.conf` で終わること）と中身（`[Service]` と `Environment=AMIHOSHI_MINING=0` の 2 行）を見直して、`daemon-reload` からやり直してください。動いている節に効くのは、起こし直した後です。
+
+**もう一度掘らせるには**、置いたファイルを消して、設定を読み直させます。
+
+```sh
+sudo rm /etc/systemd/system/amihoshi.service.d/mining.conf
+sudo systemctl daemon-reload
+sudo systemctl try-restart amihoshi
+```
+
+`mining.conf` の設定が効くのは、systemd から動かすときだけです。下の「はじめの 1 回は手で動かす」は手で動かすので、そのままでは掘ります。その 1 回も掘らせたくないときは、そこに在る命令の代わりに、次の命令を使ってください（`sudo` の前に `AMIHOSHI_MINING=0` を書く形では、節に届かないことがあります。この形のまま使ってください）。
+
+```sh
+sudo -u amihoshi sh -c 'cd /opt/amihoshi && exec env AMIHOSHI_MINING=0 /usr/local/bin/amihoshi'
+```
 
 ### はじめの 1 回は手で動かす
 
@@ -125,7 +168,7 @@ For bug reports and questions, please use the contact in Article 15 of the Terms
 | File | Contents |
 |---|---|
 | `install.sh` | Installer. Downloads the executable from www.amihoshi.com and checks its SHA-256 |
-| `amihoshi.service` | systemd unit |
+| `amihoshi.service` | systemd unit (the node mines by default; see "Mining is on by default" below) |
 | `EULA.md` | End-user license agreement for the executable |
 | `third-party/` | Open-source components used by the executable, and their license texts |
 
@@ -147,6 +190,51 @@ sudo sh install.sh
 ```
 
 The script downloads the executable and `SHA256SUMS`, refuses to install anything if the SHA-256 does not match, installs it as `/usr/local/bin/amihoshi`, creates the `amihoshi` user and the data folder `/opt/amihoshi`, and installs `amihoshi.service` **without enabling it**.
+
+### Mining is on by default
+
+When the node runs, it **starts mining** (the computation that searches for blocks). It does so without any extra setting. Please know the following before you start the node:
+
+- The mining search itself runs on a single thread, so the search uses at most one CPU core. Assembling blocks, verification, networking and the node's other work come on top of that. Actual usage has not been measured yet; figures will be added here after launch. Electricity and wear on the machine are borne by whoever runs the node.
+- Of the reward (amhs) for a block your node mines, the miner's share (at least three quarters, plus that block's fees) goes to that node's account. The rest is set aside for validators whose votes the block includes (if a block includes no votes, nobody receives that part).
+- Under the rules, how easily a node finds blocks depends heavily on its stake (amhs that an account locks on the ledger for a period it chooses). A newly created account has no amhs and no stake. While staked nodes are mining, a node with no stake finds **almost no blocks**, and it keeps using CPU all the while. The Operator's nodes are subject to the same rules.
+- amhs is not money such as yen, and the Operator does not guarantee its value (Article 6 of the [Terms of Service](https://www.amihoshi.com/sns/terms.en.html)). During the public beta the ledger may be rebuilt, and mined amhs may not carry over (Article 10).
+- With mining off, the node still verifies, relays and serves the ledger.
+
+**To turn mining off** (at any time; if you do this after running `install.sh` and before enabling the service, the node run by systemd never mines):
+
+```sh
+sudo mkdir -p /etc/systemd/system/amihoshi.service.d
+printf '[Service]\nEnvironment=AMIHOSHI_MINING=0\n' | sudo tee /etc/systemd/system/amihoshi.service.d/mining.conf
+sudo systemctl daemon-reload
+sudo systemctl try-restart amihoshi
+```
+
+The last command restarts the node only if systemd is already running it (otherwise it does nothing). Only `AMIHOSHI_MINING=0` turns mining off (values such as `off` or `false` do not; add no spaces or quotes, and use the lines exactly as shown).
+
+**To check**:
+
+```sh
+systemctl show -p Environment --value amihoshi
+```
+
+If it prints `AMIHOSHI_MINING=0`, the setting is loaded. If it does not, check the file's location and name (it must end in `.conf`) and its contents (the two lines `[Service]` and `Environment=AMIHOSHI_MINING=0`), then repeat from `daemon-reload`. A running node picks the setting up only after it is restarted.
+
+**To turn mining back on**, remove that file and reload:
+
+```sh
+sudo rm /etc/systemd/system/amihoshi.service.d/mining.conf
+sudo systemctl daemon-reload
+sudo systemctl try-restart amihoshi
+```
+
+The `mining.conf` setting applies only when systemd runs the node. The first run (next section, "Run it once by hand") is by hand, so it mines unless you start it with this command instead of the one shown there (writing `AMIHOSHI_MINING=0` in front of `sudo` may not reach the node; use this form as it is):
+
+```sh
+sudo -u amihoshi sh -c 'cd /opt/amihoshi && exec env AMIHOSHI_MINING=0 /usr/local/bin/amihoshi'
+```
+
+### Run it once by hand
 
 On first start the node asks for a passphrase (20 characters or more). **The key is derived from the passphrase**: anyone who knows it can rebuild the same key, so choose a long passphrase that cannot be guessed and keep it private. Run it once by hand in `/opt/amihoshi` (the key is created in the current folder), stop it with Ctrl-C, then enable the service:
 
