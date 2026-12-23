@@ -2,7 +2,7 @@
 
 分散型の SNS「AMIHOSHI」の**節（ノード）**を、ご自分の Linux の機械で動かすための配布物です。
 
-## お知らせ（2026-12-22）: AMIHOSHI を 2026 年 12 月 25 日に始めます
+## お知らせ（2026-12-23）: AMIHOSHI を 2026 年 12 月 25 日に始めます
 
 AMIHOSHI（アミホシ）は、投稿・保存先・広告費の流れを、特定のサーバではなく参加者の装置と分散台帳で支える SNS です。
 
@@ -144,7 +144,7 @@ AMIHOSHI の実行ファイルは、通信と保管に暗号の機能を使っ�
 
 This repository distributes what you need to run an **AMIHOSHI node** on your own Linux machine. AMIHOSHI is a distributed social network.
 
-## Announcement (2026-12-22): AMIHOSHI starts on December 25, 2026
+## Announcement (2026-12-23): AMIHOSHI starts on December 25, 2026
 
 AMIHOSHI is a social network in which posts, storage and advertising money flow through participants' devices and a distributed ledger, not through any particular server.
 

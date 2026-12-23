@@ -46,7 +46,7 @@ AMIHOSHI の運営者（以下「運営者」）は、この許諾の条件で�
 
 この許諾は日本法に従います。本ソフトウェアについての争いは、広島地方裁判所を第一審の専属的合意管轄裁判所とします。
 
-制定: 〔　　〕年〔　〕月〔　〕日
+制定: 2026 年 12 月 23 日
 
 ---
 
@@ -68,4 +68,4 @@ The operator of AMIHOSHI (the "Operator") provides the AMIHOSHI node executable 
 8. **Changes and termination.** (1) The Operator may change this agreement and will announce changes in this repository; the new terms apply to releases distributed after the change. (2) Your right to use the Software ends if you breach this agreement.
 9. **Governing law and court.** This agreement is governed by the laws of Japan. The Hiroshima District Court has exclusive jurisdiction as the court of first instance.
 
-Effective date: [          ]
+Effective date: December 23, 2026
