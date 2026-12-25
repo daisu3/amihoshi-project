@@ -2,6 +2,16 @@
 
 分散型の SNS「AMIHOSHI」の**節（ノード）**を、ご自分の Linux の機械で動かすための配布物です。
 
+## お知らせ（2026-12-25）: AMIHOSHI を始めました
+
+**2026 年 12 月 25 日 09:00（日本時間・00:00 UTC）に、台帳を高さ 0 から始めました。** 公開β版です。
+
+- **最初のブロックに書き込んだ値。** 高さ 0 のブロックには、ビットコインの高さ 981482 のブロックのハッシュ `00000000000000000000c7fba21381babea6d49223cf0fd8ff534c0aeb9abf6f` を書き込んであります。ビットコインの側と照らし合わせて確かめられます。
+- **節の実行ファイルの配布を始めました。** 導入の手順は下の「入れ方」にあります。
+- **Android アプリの配布を始めました。** https://www.amihoshi.com/sns/app/amihoshi.html
+
+下の 12 月 23 日のお知らせは、始める前の案内として残してあります。
+
 ## お知らせ（2026-12-23）: AMIHOSHI を 2026 年 12 月 25 日に始めます
 
 AMIHOSHI（アミホシ）は、投稿・保存先・広告費の流れを、特定のサーバではなく参加者の装置と分散台帳で支える SNS です。
@@ -143,6 +153,16 @@ AMIHOSHI の実行ファイルは、通信と保管に暗号の機能を使っ�
 # AMIHOSHI (English)
 
 This repository distributes what you need to run an **AMIHOSHI node** on your own Linux machine. AMIHOSHI is a distributed social network.
+
+## Announcement (2026-12-25): AMIHOSHI has started
+
+**The ledger started from height 0 at 00:00 UTC on December 25, 2026 (09:00 JST).** It is a public beta.
+
+- **The value written into the first block.** The block at height 0 contains the hash of the Bitcoin block at height 981482: `00000000000000000000c7fba21381babea6d49223cf0fd8ff534c0aeb9abf6f`. Anyone can compare it with the Bitcoin blockchain.
+- **The node executable is now distributed.** Installation steps are below ("Install").
+- **The Android app is now distributed.** https://www.amihoshi.com/sns/app/amihoshi.html
+
+The announcement of December 23 below is kept as the notice given before the start.
 
 ## Announcement (2026-12-23): AMIHOSHI starts on December 25, 2026
 
